@@ -158,8 +158,19 @@ export function ChampionsBoard({ year, locale }: { year: number; locale: Locale 
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
   const [showAll, setShowAll] = useState(false);
+  const skeleton = useRef<HTMLUListElement>(null);
+  const [near, setNear] = useState(false);
+
+  // The board sits at the bottom of a long page, so only ask the API once the visitor gets close.
+  useEffect(() => {
+    if (!skeleton.current) return;
+    const io = new IntersectionObserver(([e]) => e?.isIntersecting && setNear(true), { rootMargin: "800px" });
+    io.observe(skeleton.current);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
+    if (!near) return;
     const c = new AbortController();
     fetchChampions(year, c.signal)
       .then(setData)
@@ -167,7 +178,7 @@ export function ChampionsBoard({ year, locale }: { year: number; locale: Locale 
         if ((e as Error).name !== "AbortError") setError(e instanceof ApiError ? errorMessage(e, t) : t.errors.champions);
       });
     return () => c.abort();
-  }, [year, t]);
+  }, [near, year, t]);
 
   const visible = useMemo(() => {
     if (!data) return [];
@@ -180,7 +191,7 @@ export function ChampionsBoard({ year, locale }: { year: number; locale: Locale 
 
   if (!data)
     return (
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={r.loadingChampions}>
+      <ul ref={skeleton} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label={r.loadingChampions}>
         {Array.from({ length: 6 }, (_, i) => (
           <li key={i} className="h-44 animate-pulse rounded-2xl bg-surface-2" />
         ))}
