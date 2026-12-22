@@ -1,5 +1,5 @@
 # P2S1 participant API — no npm dependencies, runs as the unprivileged `node` user.
-FROM node:24.22-alpine3.24
+FROM node:24.24-alpine3.25
 
 ENV NODE_ENV=production \
     PORT=8080 \
