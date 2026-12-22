@@ -61,7 +61,7 @@ flowchart LR
 ├── scripts/
 │   ├── build-images.mjs     AVIF + WebP at five widths, content-hashed, blur placeholders, social cards
 │   ├── class-standings.mjs  Juara umum tables from the private data → src/content/standings.json
-│   └── security-headers.mjs Hash-based CSP written to out/_headers after each build
+│   └── security-headers.mjs Hash-based CSP added to each page (and out/_headers) after each build
 ├── src/
 │   ├── app/                 Routes: /, /[year] (English) and /id, /id/[year] (Indonesian)
 │   ├── views/               Home and edition pages, shared by both languages

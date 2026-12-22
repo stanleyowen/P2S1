@@ -38,7 +38,7 @@ function PodiumStep({ c, place, t, locale }: { c: ClassStanding; place: 1 | 2 | 
   const order = place === 1 ? "sm:order-2" : place === 2 ? "sm:order-1" : "sm:order-3";
   return (
     <li className={`rise-in flex flex-col ${order}`}>
-      <div className={`relative rounded-3xl bg-white/[0.06] p-6 text-center ring-1 backdrop-blur ${tier.ring} ${tier.glow}`}>
+      <div className={`relative rounded-3xl bg-white/[0.06] p-6 text-center ring-1 ${tier.ring} ${tier.glow}`}>
         {place === 1 && (
           <span className="absolute -top-5 left-1/2 grid size-10 -translate-x-1/2 place-items-center rounded-full bg-gold text-black shadow-lg">
             <Crown className="size-5" />
@@ -91,8 +91,8 @@ export function ClassChampions({ year, locale }: { year: number; locale: Locale 
   );
 
   return (
-    <section id="champions" aria-labelledby="champions-title" className="grain relative isolate overflow-hidden bg-ink py-20 text-on-ink sm:py-28">
-      <div aria-hidden className="absolute left-1/2 top-24 -z-10 size-[42rem] -translate-x-1/2 rounded-full bg-gold/20 blur-[120px]" />
+    <section id="champions" aria-labelledby="champions-title" className="relative isolate overflow-hidden bg-ink py-20 text-on-ink sm:py-28">
+      <div aria-hidden className="absolute left-1/2 top-0 -z-10 size-[56rem] -translate-x-1/2 glow" />
       <div className="wrap">
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow text-gold">{t.eyebrow}</p>

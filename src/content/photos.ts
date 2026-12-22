@@ -20,8 +20,8 @@ export const GALLERIES: Record<number, GallerySection[]> = {
       id: "finale",
       title: { en: "Puncak P2S1 — the finale", id: "Puncak P2S1 — acara puncak" },
       intro: {
-        en: "The morning of Saturday 14 March 2026 in the Auditorium Yayasan Perguruan Sutomo.",
-        id: "Sabtu pagi, 14 Maret 2026 di Auditorium Yayasan Perguruan Sutomo.",
+        en: "Performances, medals and trophies in the auditorium.",
+        id: "Penampilan, medali, dan trofi di auditorium.",
       },
       photos: [
         p("2026/finale-juara-umum", "The overall champions", "Juara umum",
@@ -60,8 +60,8 @@ export const GALLERIES: Record<number, GallerySection[]> = {
       id: "opening",
       title: { en: "Opening day", id: "Pembukaan" },
       intro: {
-        en: "The morning of 24 January 2026 in the school courtyard, in front of a pop-art backdrop.",
-        id: "Pagi hari 24 Januari 2026 di halaman sekolah, di depan latar bergaya pop art.",
+        en: "24 January in the school courtyard.",
+        id: "24 Januari di halaman sekolah.",
       },
       photos: [
         p("2026/opening-dance", "Opening dance", "Tari pembukaan",
@@ -138,8 +138,8 @@ export const GALLERIES: Record<number, GallerySection[]> = {
       id: "finale",
       title: { en: "Puncak P2S1 — the finale", id: "Puncak P2S1 — acara puncak" },
       intro: {
-        en: "Two afternoons in the school auditorium on 10 and 11 March 2025, under a stage dressed with Greek columns.",
-        id: "Dua sore di auditorium sekolah pada 10 dan 11 Maret 2025, di bawah panggung berhias pilar Yunani.",
+        en: "Two afternoons on a stage dressed with Greek columns.",
+        id: "Dua sore di panggung berhias pilar Yunani.",
       },
       photos: [
         p("2025/finale-juara-umum", "The overall champions", "Juara umum",
@@ -250,8 +250,8 @@ export const GALLERIES: Record<number, GallerySection[]> = {
       id: "finale",
       title: { en: "Puncak P2S1 — the finale", id: "Puncak P2S1 — acara puncak" },
       intro: {
-        en: "Two days in the school auditorium on 3 and 6 March 2023: performances, medals and trophies.",
-        id: "Dua hari di auditorium sekolah pada 3 dan 6 Maret 2023: penampilan, medali, dan trofi.",
+        en: "Two days of performances, medals and trophies.",
+        id: "Dua hari penuh penampilan, medali, dan trofi.",
       },
       photos: [
         {
@@ -345,8 +345,8 @@ export const GALLERIES: Record<number, GallerySection[]> = {
       id: "competitions",
       title: { en: "The competitions", id: "Perlombaan" },
       intro: {
-        en: "January to March: matches, olympiads, debates and studio time.",
-        id: "Januari hingga Maret: pertandingan, olimpiade, debat, dan berkarya.",
+        en: "Matches, olympiads, debates and studio time.",
+        id: "Pertandingan, olimpiade, debat, dan berkarya.",
       },
       photos: [
         {
@@ -479,8 +479,8 @@ export const GALLERIES: Record<number, GallerySection[]> = {
       id: "finale",
       title: { en: "Puncak P2S1 — the finale", id: "Puncak P2S1 — acara puncak" },
       intro: {
-        en: "Two days in the school auditorium on 6 and 7 March 2024: performances, medals and trophies.",
-        id: "Dua hari di auditorium sekolah pada 6 dan 7 Maret 2024: penampilan, medali, dan trofi.",
+        en: "Two days of performances, medals and trophies.",
+        id: "Dua hari penuh penampilan, medali, dan trofi.",
       },
       photos: [
         {
