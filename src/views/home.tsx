@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Crown } from "@/components/icons";
 import { Picture } from "@/components/picture";
 import { Stat } from "@/components/stat";
-import { COUNTED, EDITIONS, LATEST, LATEST_WITH_RESULTS, SITE, TOTALS } from "@/content/editions";
+import { EDITIONS, LATEST, LATEST_WITH_RESULTS, SITE, TOTALS } from "@/content/editions";
 import { MOMENTS } from "@/content/photos";
 import { getStandings } from "@/content/standings";
 import { LOCALE_META, href, languageAlternates, type Locale } from "@/i18n/config";
@@ -19,8 +19,8 @@ export function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const h = t.home;
   const to = (path: string) => href(locale, path);
-  const counted = new Intl.ListFormat(LOCALE_META[locale].intl, { type: "conjunction" }).format(
-    [...COUNTED].reverse().map((e) => `P2S1 ${e.roman} (${e.year})`),
+  const uncounted = new Intl.ListFormat(LOCALE_META[locale].intl, { type: "conjunction" }).format(
+    EDITIONS.filter((e) => !e.stats).map((e) => String(e.year)),
   );
 
   return (
@@ -72,7 +72,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <Stat locale={locale} value={TOTALS.podium} label={t.stats.podium} />
             <Stat locale={locale} value={EDITIONS.length} label={t.stats.editions} />
           </dl>
-          <p className="text-sm">{h.figures(counted)}</p>
+          {uncounted && <p className="text-sm">{h.figures(uncounted)}</p>}
         </div>
       </section>
 
@@ -156,7 +156,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           {t.champions.homeTitle}
         </h2>
         <p className="mt-3 max-w-xl text-lg text-muted">{t.champions.homeText}</p>
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {EDITIONS.filter((e) => e.results && getStandings(e.year).length > 0).map((e) => {
             const [champ, ...chasers] = getStandings(e.year);
             if (!champ) return null;
@@ -166,7 +166,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   href={to(`/${e.slug}#champions`)}
                   className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-ink p-7 text-on-ink transition hover:-translate-y-1 hover:shadow-[0_30px_70px_-35px_var(--gold)]"
                 >
-                  <div aria-hidden className="absolute -right-16 -top-16 size-56 rounded-full bg-gold/25 blur-3xl transition-opacity group-hover:opacity-80" />
+                  <div aria-hidden className="absolute -right-32 -top-32 size-96 glow" />
                   <div className="flex items-center justify-between">
                     <p className="eyebrow text-gold">
                       P2S1 {e.roman} · {e.year}
@@ -175,7 +175,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <Crown className="size-4" />
                     </span>
                   </div>
-                  <p className="mt-8 font-display text-5xl font-extrabold tracking-tight">{champ.class}</p>
+                  <p className="mt-8 font-display text-5xl font-extrabold tracking-tight xl:text-4xl">{champ.class}</p>
                   <p className="mt-2 font-display text-2xl font-bold tabular-nums text-gold">
                     {formatNumber(locale, champ.score)} <span className="text-base font-semibold text-on-ink-muted">{t.champions.pts}</span>
                   </p>
@@ -236,7 +236,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {/* ── Results CTA ──────────────────────────────────────────────── */}
       <section className="wrap pb-24">
         <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-14 text-on-ink sm:px-14 sm:py-20">
-          <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-gold/25 blur-3xl" />
+          <div aria-hidden className="absolute -right-48 -top-48 size-[40rem] glow" />
           <p className="eyebrow text-gold">{h.resultsEyebrow}</p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold sm:text-5xl">{h.resultsTitle}</h2>
           <p className="mt-4 max-w-xl text-on-ink-muted">{h.resultsText}</p>

@@ -210,6 +210,18 @@
   }
 }
 
+/* Soft corner/centre light. A gradient, not a blur() filter: browsers rasterise large blurs in
+   tiles, which shows up as hard-edged blocks on dark backgrounds. */
+@utility glow {
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--gold) 22%, transparent),
+    color-mix(in srgb, var(--gold) 14%, transparent) 35%,
+    color-mix(in srgb, var(--gold) 4%, transparent) 70%,
+    transparent
+  );
+}
+
 /* Film grain over hero photos — subtle texture, no extra request. */
 @utility grain {
   &::after {

@@ -185,7 +185,7 @@ export async function EditionPage({ locale, params }: EditionParams & { locale: 
               <Info className="mt-0.5 size-5 shrink-0 text-gold-ink" />
               <span>
                 <strong className="block font-semibold text-fg">{pg.winnersOnlyTitle}</strong>
-                <span className="text-muted">{pg.winnersOnly(e.roman, e.year)}</span>
+                <span className="text-muted">{pg.winnersOnly(e.year)}</span>
               </span>
             </aside>
           )}
@@ -194,7 +194,7 @@ export async function EditionPage({ locale, params }: EditionParams & { locale: 
               <Info className="mt-0.5 size-5 shrink-0 text-gold-ink" />
               <span>
                 <strong className="block font-semibold text-fg">{pg.partialTitle}</strong>
-                <span className="text-muted">{pg.partial(e.roman)}</span>
+                <span className="text-muted">{pg.partial}</span>
               </span>
             </aside>
           )}
